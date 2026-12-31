@@ -456,6 +456,13 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 node --check app.js                      # JS syntax check
 ```
 
+CI also lints the Python sources with `pyflakes`. To run the same check locally:
+
+```sh
+.venv/bin/pip install pyflakes
+.venv/bin/python -m pyflakes taildeck.py services.py metrics.py xcap.py tests
+```
+
 On Windows use `.venv\Scripts\python` instead. The smoke test starts the panel with fake console services and checks auth, CSRF/origin rules, the API, log streaming and restart, file safety, workspace filtering, HTTP proxying and WebSocket echo/refusal. `test_services.py` covers crash back-off, process-tree cleanup, password masking and the Windows code paths. Neither needs Tailscale, Hyprland or a VNC server, and CI runs both on Ubuntu and Windows. `windows/*.ps1` are syntax-checked by the real PowerShell parser in CI.
 
 ## Contributing

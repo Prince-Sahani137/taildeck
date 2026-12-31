@@ -17,10 +17,11 @@ Thanks for helping out! Bug reports, fixes and ideas are all welcome.
 ## Development
 
 ```sh
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pyflakes
 .venv/bin/python tests/test_services.py  # must print ALL PASSED
 .venv/bin/python tests/smoke_test.py     # must print ALL PASSED
 node --check app.js                      # JS syntax check
+.venv/bin/python -m pyflakes taildeck.py services.py metrics.py xcap.py tests  # lint
 ```
 
 On Windows use `.venv\Scripts\python`. The tests start the panel with fake
